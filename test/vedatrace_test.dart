@@ -53,6 +53,19 @@ void main() {
 
       expect(entry.toJson(warnAsWarning: true)['level'], 'warning');
     });
+
+    test('toJson includes metadata as empty object when metadata is null', () {
+      final entry = LogEntry(
+        level: LogLevel.info,
+        message: 'no metadata provided',
+        service: 'worker',
+        metadata: null,
+      );
+
+      final json = entry.toJson();
+      expect(json['metadata'], isA<Map<String, Object?>>());
+      expect((json['metadata'] as Map<String, Object?>).isEmpty, isTrue);
+    });
   });
 
   group('safeRun', () {
@@ -425,6 +438,32 @@ void main() {
       expect(metadata!['requestId'], 'req-1');
       expect(metadata['tenant'], 'acme');
     });
+
+    test(
+      'child defaults are present when per-call metadata is omitted',
+      () async {
+        final fake = FakeTransport();
+        final logger = vedatrace(
+          VedatraceConfig(
+            service: 'svc',
+            transports: <VedaTraceTransport>[fake],
+          ),
+        );
+        final child = logger.child(<String, Object?>{
+          'requestId': 'req-no-call',
+          'tenant': 'acme',
+        });
+
+        child.info('child no call metadata');
+        await logger.flush();
+
+        final payload = fake.sentBatches.single.single.toJson();
+        expect(payload['metadata'], isA<Map<String, Object?>>());
+        final metadata = payload['metadata']! as Map<String, Object?>;
+        expect(metadata['requestId'], 'req-no-call');
+        expect(metadata['tenant'], 'acme');
+      },
+    );
 
     test('per-call metadata overrides child defaults', () async {
       final fake = FakeTransport();

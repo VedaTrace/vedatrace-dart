@@ -18,12 +18,14 @@ class LogEntry {
   final Map<String, Object?>? metadata;
 
   Map<String, Object?> toJson({bool warnAsWarning = false}) {
+    final effectiveMetadata = metadata ?? const <String, Object?>{};
+
     return <String, Object?>{
       'level': level.toWireValue(warnAsWarning: warnAsWarning),
       'message': message,
       'service': service,
       'timestamp': timestamp,
-      if (metadata != null) 'metadata': metadata,
+      'metadata': effectiveMetadata,
     };
   }
 }
