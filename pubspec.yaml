@@ -1,9 +1,9 @@
 name: vedatrace
-version: 0.1.0
+version: 0.1.1
 description: Structured, safe logging SDK for VedaTrace in Dart.
-repository: https://github.com/Total-Jeopardy/vedatrace-dart
-homepage: https://github.com/Total-Jeopardy/vedatrace-dart
-issue_tracker: https://github.com/Total-Jeopardy/vedatrace-dart/issues
+repository: https://github.com/VedaTrace/vedatrace-dart
+homepage: https://github.com/VedaTrace/vedatrace-dart
+issue_tracker: https://github.com/VedaTrace/vedatrace-dart/issues
 topics:
   - logging
   - observability
