@@ -1,4 +1,8 @@
-## 0.1.0 (unreleased)
+## 0.1.1
+
+- Update the package `homepage`, `repository`, and `issue_tracker` links to the VedaTrace organization. No code changes.
+
+## 0.1.0
 
 - Phase 0: bootstrap Dart package scaffold, CI, and initial smoke test.
 - Phase 1: core domain models (`LogLevel`, `LogEntry`, `VedatraceConfig`) and safe execution utility.
